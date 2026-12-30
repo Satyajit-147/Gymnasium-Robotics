@@ -1,0 +1,1226 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8"/>
+    
+      <script>
+  (() => {
+    const measurementId = "G-M37ZN7PPMN";
+    const storageKey = "acceptedCookieAlert";
+    let enabled = false;
+
+    const enableAnalytics = () => {
+      if (enabled) return;
+      enabled = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      // Queue configuration before loading Google's async script, so it cannot
+      // observe an unconfigured tag. Nothing is sent before the visitor allows it.
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId);
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+      document.head.appendChild(script);
+    };
+
+    let consent = null;
+    try {
+      consent = localStorage.getItem(storageKey);
+    } catch (_) {
+      // When storage is blocked, require a choice for each page visit.
+    }
+    if (consent === "true") {
+      enableAnalytics();
+      return;
+    }
+    if (consent === "false") return;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const boxElem = document.createElement("div");
+      boxElem.classList.add("cookie-alert");
+      const containerElem = document.createElement("div");
+      containerElem.classList.add("cookie-alert__container");
+      const textElem = document.createElement("p");
+      textElem.innerHTML = 'This page uses <a href="https://analytics.google.com/">Google Analytics</a> to collect statistics.';
+      containerElem.appendChild(textElem);
+
+      const choose = (allowed) => {
+        try {
+          localStorage.setItem(storageKey, String(allowed));
+        } catch (_) {
+          // Still honor the choice on this page if it cannot be persisted.
+        }
+        boxElem.remove();
+        if (allowed) enableAnalytics();
+      };
+      const declineBtn = Object.assign(document.createElement("button"), {
+        innerText: "Deny",
+        className: "farama-btn cookie-alert__button",
+        id: "cookie-alert__decline",
+        type: "button",
+      });
+      declineBtn.addEventListener("click", () => choose(false));
+      const acceptBtn = Object.assign(document.createElement("button"), {
+        innerText: "Allow",
+        className: "farama-btn cookie-alert__button",
+        id: "cookie-alert__accept",
+        type: "button",
+      });
+      acceptBtn.addEventListener("click", () => choose(true));
+      containerElem.appendChild(declineBtn);
+      containerElem.appendChild(acceptBtn);
+      boxElem.appendChild(containerElem);
+      document.body.appendChild(boxElem);
+    }, { once: true });
+  })();
+</script>
+    
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Gymnasium-Robotics is a collection of robotics simulation environments for Reinforcement Learning">
+    <meta property="og:title" content="Release Notes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="Gymnasium-Robotics is a collection of robotics simulation environments for Reinforcement Learning" />
+    <meta property="og:url" content="https://robotics.farama.org/release_notes/" /><meta property="og:image" content="https://robotics.farama.org/_static/img/robotics-github.png" /><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="alternate" type="text/markdown" href="index.md" /><link rel="index" title="Index" href="../genindex/" /><link rel="search" title="Search" href="../search/" /><link rel="prev" title="Single Action Environments" href="../envs/MaMuJoCo/ma_single/" />
+        <link rel="canonical" href="https://robotics.farama.org/release_notes/" />
+
+    <link rel="shortcut icon" href="../_static/robotics-favicon.svg"/><!-- Generated with Sphinx 9.2.0 and Celshast 0.0.5 -->
+        <title>Release Notes - Gymnasium-Robotics Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast.css?v=b3f69a25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast-extensions.css?v=e06adabd" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body data-theme="auto">
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.body.dataset.theme = theme;
+      } catch {
+        // Storage may be blocked. The system preference still works.
+      }
+    </script>
+    <a class="skip-link" href="#celshast-main">Skip to content</a>
+    <header class="farama-header" aria-label="Farama header">
+      <div class="farama-header__container">
+        <div class="farama-header__left--mobile">
+          <label class="nav-overlay-icon" for="__navigation">
+            <span class="visually-hidden">Toggle site navigation</span>
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <defs></defs>
+              <line x1="0.5" y1="4" x2="23.5" y2="4"></line>
+              <line x1="0.232" y1="12" x2="23.5" y2="12"></line>
+              <line x1="0.232" y1="20" x2="23.5" y2="20"></line>
+            </svg>
+          </label>
+        </div>
+        <div class="farama-header__left farama-header__center--mobile">
+          <a href="../">
+              <img class="farama-header__logo only-light" src="../_static/img/robotics.png" alt=""/>
+              <img class="farama-header__logo only-dark" src="../_static/img/robotics-white.png" alt=""/>
+            <span class="farama-header__title">Gymnasium-Robotics Documentation</span>
+          </a>
+        </div>
+        <div class="farama-header__right">
+          <noscript><a href="https://farama.org">Farama</a></noscript>
+          <div class="farama-header-menu">
+            <button class="farama-header-menu__btn" aria-label="Open Farama menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="farama-menu">
+              <img class="farama-black-logo-invert" src="../_static/img/farama-logo-header.svg" alt="">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <polyline style="stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 2px;" points="1 7 12 18 23 7"></polyline>
+              </svg>
+            </button>
+            <dialog class="farama-header-menu-container" aria-label="Farama Foundation" id="farama-menu">
+              <div class="farama-header-menu__header">
+                <a href="https://farama.org">
+                  <img class="farama-header-menu__logo farama-white-logo-invert" src="../_static/img/farama_solid_white.svg" alt="">
+                  <span>Farama Foundation</span>
+                </a>
+                <div class="farama-header-menu-header__right">
+                  <button id="farama-close-menu" aria-label="Close Farama menu" autofocus>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-close">
+                      <line x1="3" y1="21" x2="21" y2="3"></line>
+                      <line x1="3" y1="3" x2="21" y2="21"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="farama-header-menu__body">
+                <a href="https://farama.org">Browse Farama projects</a>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+<div class="page">
+  <aside class="sidebar-drawer" id="site-navigation" aria-label="Site navigation">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky">
+        <button class="drawer-close" aria-label="Close navigation">&times;</button><a class="farama-sidebar__title" href="../">
+      <img class="farama-header__logo only-light" src="../_static/img/robotics.png" alt=""/>
+      <img class="farama-header__logo only-dark" src="../_static/img/robotics-white.png" alt=""/>
+    <span class="farama-header__title">Gymnasium-Robotics Documentation</span>
+  </a><form class="sidebar-search-container" method="get" action="../search/" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../content/installation/">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../content/multi-goal_api/">Multi-goal API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Environments</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../envs/fetch/">Fetch</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="visually-hidden">Toggle navigation of Fetch</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../envs/fetch/pick_and_place/">Pick And Place</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/fetch/push/">Push</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/fetch/reach/">Reach</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/fetch/slide/">Slide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../envs/shadow_dexterous_hand/">Shadow Dexterous Hand</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="visually-hidden">Toggle navigation of Shadow Dexterous Hand</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/manipulate_block/">Manipulate Block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/manipulate_block_touch_sensors/">Manipulate Block Touch Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/manipulate_egg/">Manipulate Egg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/manipulate_egg_touch_sensors/">Manipulate Egg Touch Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/manipulate_pen/">Manipulate Pen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/manipulate_pen_touch_sensors/">Manipulate Pen Touch Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/shadow_dexterous_hand/reach/">Reach</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../envs/maze/">Maze</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="visually-hidden">Toggle navigation of Maze</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../envs/maze/ant_maze/">Ant Maze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/maze/point_maze/">Point Maze</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../envs/adroit_hand/">Adroit Hand</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="visually-hidden">Toggle navigation of Adroit Hand</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../envs/adroit_hand/adroit_door/">Adroit Door</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/adroit_hand/adroit_hammer/">Adroit Hammer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/adroit_hand/adroit_pen/">Adroit Pen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/adroit_hand/adroit_relocate/">Adroit Relocate</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../envs/franka_kitchen/">Franka Kitchen</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="visually-hidden">Toggle navigation of Franka Kitchen</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../envs/franka_kitchen/franka_kitchen/">Franka Kitchen</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../envs/MaMuJoCo/">MaMuJoCo (Multi-Agent MuJoCo)</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="visually-hidden">Toggle navigation of MaMuJoCo (Multi-Agent MuJoCo)</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_ant/">Ant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_coupled_half_cheetah/">Coupled Half Cheetah</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_half_cheetah/">Half Cheetah</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_hopper/">Hopper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_humanoid_standup/">Humanoid Standup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_humanoid/">Humanoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_multiagentswimmer/">ManySegmentSwimmer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_reacher/">Reacher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_swimmer/">Swimmer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_pusher/">Pusher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_walker2d/">Walker2d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../envs/MaMuJoCo/ma_single/">Single Action Environments</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a aria-current="page" class="current reference internal" href="#">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/main/docs/README.md">Contribute to the Docs</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://discord.gg/PfR7a79FpQ">Farama Discord</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main-container">
+
+    
+
+    
+
+    <div class="main">
+      <div class="content">
+        <div class="article-container">
+          <a href="#" class="back-to-top muted-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+            </svg>
+            <span>Back to top</span>
+          </a>
+          <div class="content-icon-container"><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/edit/main/docs/release_notes/index.md" title="Edit this page">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
+      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
+    </svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+              <button class="theme-toggle" title="Toggle color theme">
+                <span class="visually-hidden">Toggle color theme</span>
+                <svg class="theme-icon-when-auto">
+                  <use href="#svg-sun-half"></use>
+                </svg>
+                <svg class="theme-icon-when-dark">
+                  <use href="#svg-moon"></use>
+                </svg>
+                <svg class="theme-icon-when-light">
+                  <use href="#svg-sun"></use>
+                </svg>
+              </button>
+            </div>
+            <label class="toc-overlay-icon toc-content-icon" for="__toc">
+              <span class="visually-hidden">Toggle table of contents</span>
+              <i class="icon"><svg>
+                  <use href="#svg-toc"></use>
+                </svg></i>
+            </label>
+          </div>
+          <article role="main" id="celshast-main" tabindex="-1">
+            
+            <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
+<h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h1>
+<section id="release-1-4-3-pypi">
+<h2>1.4.3-pypi: PyPI Release (tmp)<a class="headerlink" href="#release-1-4-3-pypi" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2026-12-19 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3-pypi">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.4.3-pypi/">PyPI</a></em></p>
+</section>
+<section id="release-1-4-3">
+<h2>1.4.3<a class="headerlink" href="#release-1-4-3" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2026-12-02 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.3">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.4.3/">PyPI</a></em></p>
+<p>Dropped support for Python 3.10 and added support for Python 3.14 and 3.15.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/331">#331</a> by &#64;Kallinteris-Andreas</p></li>
+<li><p><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/332">#332</a> by &#64;Kallinteris-Andreas</p></li>
+<li><p><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/368">#368</a> by &#64;jyotirmaypaliwal</p></li>
+<li><p><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/354">#354</a> by &#64;Kallinteris-Andreas</p></li>
+</ul>
+<p>Updated MuJoco support to include <code class="docutils literal notranslate"><span class="pre">mujoco&gt;3.5.0</span></code></p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/307">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/307</a> &#64;Kallinteris-Andreas</p></li>
+</ul>
+<p>AntMaze v4/v5 and PointMaze v3 now use separate temporary XML directories and remove them on close.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/308">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/308</a> &#64;Kallinteris-Andreas &#64;mishmish66</p></li>
+</ul>
+<p>Bumped Adroit Hand Door, Hammer, Pen, and Relocate to v2 (dense and sparse). <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/306">#306</a> by &#64;Kallinteris-Andreas</p>
+<ul class="simple">
+<li><p>Fixed dense rewards in Door, Hammer, and Relocate to favor moving the hand closer to the object. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220">#220</a> by &#64;7oponaut (validated by &#64;Flogg0 and &#64;Kallinteris-Andreas).</p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">AdroitHandRelocateEnv.set_env_state()</span></code> and <code class="docutils literal notranslate"><span class="pre">AdroitHandHammerEnv.set_env_state()</span></code> restoring object positions incorrectly when object translation joints are nonzero. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/310">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/310</a> <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/313">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/313</a> &#64;Kallinteris-Andreas</p></li>
+<li><p>Fixed sparse Adroit Hand v2 environments switching to dense rewards after a pickle round trip. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/378">#378</a> by &#64;chenyangsu.</p></li>
+</ul>
+<p>Fixed a mocap weld initialization bug that affected environments with custom MuJoCo weld definitions.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reset_mocap_welds()</span></code> now preserves model-defined weld anchors and resets the relative pose. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/333">#333</a> by &#64;atirna</p></li>
+</ul>
+<p>Minor:</p>
+<ul class="simple">
+<li><p>Corrected the Shadow Hand Reach factory name to <code class="docutils literal notranslate"><span class="pre">get_base_hand_reach_env</span></code>. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/309">#309</a> by &#64;Kallinteris-Andreas and &#64;Rancho-zhao</p></li>
+<li><p>Fixed reading and writing hinge and slide joint state with MuJoCo 3.12. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/330">#330</a> by &#64;Kallinteris-Andreas</p></li>
+<li><p>Aligned Fetch and Shadow Hand reward and truncation keyword arguments with <code class="docutils literal notranslate"><span class="pre">GoalEnv</span></code>. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/326">#326</a> by &#64;DenisDrobyshev
+Test fixes:</p></li>
+<li><p>Tested Adroit Hand Hammer state restoration with a modified target position. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/317">#317</a> by &#64;jkterry1</p></li>
+<li><p>Added regression coverage for the dense palm-to-object distance penalty in <code class="docutils literal notranslate"><span class="pre">AdroitHandRelocate-v2</span></code> by &#64;tryu-ai (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/352">#352</a>).
+Documentation:</p></li>
+<li><p>Corrected the AntMaze v5 observation and dense reward documentation. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/291">#291</a> by &#64;LukaszSawala</p></li>
+<li><p>Updated Fetch examples and documentation to v4. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/285">#285</a> by &#64;kuds</p></li>
+<li><p>Replaced broken Fetch Robotics links with the original paper. <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/324">#324</a> by &#64;Nafyaz</p></li>
+<li><p>Fixed broken links in the <code class="docutils literal notranslate"><span class="pre">GoalEnv</span></code> and MaMuJoCo docstrings by &#64;emreyoleridev (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/372">#372</a>).</p></li>
+</ul>
+</section>
+<section id="release-1-4-2">
+<h2>1.4.2<a class="headerlink" href="#release-1-4-2" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2026-01-02 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.2">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.4.2/">PyPI</a></em></p>
+<p>Hot fixes for MuJoCo 3</p>
+<section id="what-s-changed">
+<span id="whats-changed"></span><h3>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Remove apirate by &#64;younik in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294</a></p></li>
+<li><p>bump version by &#64;younik in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/295">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/295</a></p></li>
+</ul>
+</section>
+<section id="new-contributors">
+<span id="new-contributors"></span><h3>New Contributors<a class="headerlink" href="#new-contributors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>&#64;younik made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/294</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.1...v1.4.2">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.1…v1.4.2</a></p>
+</section>
+</section>
+<section id="release-1-4-1">
+<h2>1.4.1<a class="headerlink" href="#release-1-4-1" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2025-07-24 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.1">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.4.1/">PyPI</a></em></p>
+<ul class="simple">
+<li><p>Fixes the environment overwrite warnings raised for the Mujoco v2 and v3 environments added in 1.4.0</p></li>
+<li><p>Fixes the website build process</p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.0...v1.4.1">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.4.0…v1.4.1</a></p>
+</section>
+<section id="release-1-4-0">
+<h2>1.4.0: 1.4<a class="headerlink" href="#release-1-4-0" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2025-06-28 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.4.0">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.4.0/">PyPI</a></em></p>
+<section id="release-notes">
+<h3>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h3>
+<section id="highlights">
+<span id="highlights"></span><h4>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">¶</a></h4>
+<p>This release focuses on updating dependencies, refining Python version support, and migrating legacy <code class="docutils literal notranslate"><span class="pre">MuJoCo</span></code> environments to a new package.</p>
+</section>
+<section id="what-s-changed">
+<h4>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Dependency Update:</strong> <code class="docutils literal notranslate"><span class="pre">gymnasium</span></code> is now required to be version <code class="docutils literal notranslate"><span class="pre">1.2</span></code> or higher.</p></li>
+<li><p><strong>Python Support:</strong></p>
+<ul>
+<li><p>Added support for Python 3.13.</p></li>
+<li><p>Dropped support for Python 3.8 and 3.9.</p></li>
+</ul>
+</li>
+<li><p><strong>MuJoCo Environments v2 &amp; v3 Migration:</strong> The <code class="docutils literal notranslate"><span class="pre">Gymnasium/MuJoCo</span></code> environments (v2 and v3), which were based on the legacy <code class="docutils literal notranslate"><span class="pre">mujoco_py</span></code> library, have been moved to the <code class="docutils literal notranslate"><span class="pre">Gymnasium-Robotics</span></code> package. This move was completed in pull request <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/271">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/271</a> &#64;Kallinteris-Andreas and &#64;pseudo-rnd-thoughts</p></li>
+</ul>
+</section>
+<section id="for-users-of-legacy-mujoco-py-environments">
+<span id="for-users-of-legacy-mujoco-py-environments"></span><h4>For Users of Legacy <code class="docutils literal notranslate"><span class="pre">mujoco-py</span></code> Environments:<a class="headerlink" href="#for-users-of-legacy-mujoco-py-environments" title="Link to this heading">¶</a></h4>
+<p>To ensure compatibility, the legacy environments now rely on the <code class="docutils literal notranslate"><span class="pre">mujoco-py-cython3</span></code> package. You can install the necessary extras with:</p>
+<pre class="code bash literal-block"><code>pip<span class="w"> </span>install<span class="w"> </span>gymnasium-robotics<span class="o">[</span>mujoco_py<span class="o">]</span></code></pre>
+<p>If you need to use older <code class="docutils literal notranslate"><span class="pre">mujoco-py</span></code> versions for your work, you can now use the <code class="docutils literal notranslate"><span class="pre">mujoco-py-original</span></code> extra:</p>
+<pre class="code bash literal-block"><code>pip<span class="w"> </span>install<span class="w"> </span>gymnasium-robotics<span class="o">[</span>mujoco_py_original<span class="o">]</span></code></pre>
+</section>
+</section>
+</section>
+<section id="release-1-3-2">
+<h2>1.3.2<a class="headerlink" href="#release-1-3-2" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2025-05-18 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/1.3.2">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.3.2/">PyPI</a></em></p>
+<section id="release-notes">
+<h3>Release Notes:<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h3>
+<p>Added <code class="docutils literal notranslate"><span class="pre">Fetch*-v4</span></code> and <code class="docutils literal notranslate"><span class="pre">HandReach-v3</span></code> environments, fixing the state initialization bug found in the previous version</p>
+<p>And fixed a few bugs</p>
+</section>
+<section id="what-s-changed">
+<h3>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h3>
+<section id="bug-fixes">
+<span id="bug-fixes"></span><h4>Bug Fixes:<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Fix bugs in <code class="docutils literal notranslate"><span class="pre">kettle_asset.xml</span></code> to ensure compatibility with the latest MuJoCo versions <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/255">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/255</a> &#64;Josh00-Lu (validation by &#64;Kallinteris-Andreas)</p></li>
+<li><p>Fixes Fetch and Robotic environments initial state issues in 1.3.0 <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/256">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/256</a> &#64;wjxgeorge</p></li>
+<li><p>Fix rgba value in <code class="docutils literal notranslate"><span class="pre">oven_asset.xml</span></code> to be in <code class="docutils literal notranslate"><span class="pre">[0,1]</span></code> <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/262">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/262</a> &#64;RussTedrake</p></li>
+</ul>
+</section>
+<section id="documentation-updates">
+<span id="documentation-updates"></span><h4>Documentation Updates:<a class="headerlink" href="#documentation-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>set copyright year in documentation page automatically <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/249">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/249</a> &#64;Kallinteris-Andreas</p></li>
+<li><p>typo fixes MaMuJoCo changelog <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/250">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/250</a> &#64;Kallinteris-Andreas</p></li>
+<li><p>Fixed reward description of <code class="docutils literal notranslate"><span class="pre">PointMaze</span></code> dense environments <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/253">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/253</a> &#64;HridayM25</p></li>
+<li><p>Fix Documentation toctrees menus <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/254">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/254</a> &#64;Kallinteris-Andreas &#64;younik</p></li>
+<li><p>Make logo image in <code class="docutils literal notranslate"><span class="pre">README.md</span></code> link to documentation <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/261&#64;Tanmay692004">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/261&#64;Tanmay692004</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.1...v1.3.2">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.1…v1.3.2</a></p>
+</section>
+</section>
+</section>
+<section id="release-1-3-1">
+<h2>1.3.1<a class="headerlink" href="#release-1-3-1" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2024-10-14 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.3.1">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.3.1/">PyPI</a></em></p>
+<section id="release-notes">
+<h3>Release Notes:<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h3>
+<p>A few bug fixes and fixes the internal testing</p>
+<section id="bug-fixes">
+<h4>Bug Fixes:<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Fix rendering bug by setting frame height and width <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236</a> &#64;violasox</p></li>
+<li><p>Re-enable disabled  <code class="docutils literal notranslate"><span class="pre">test_envs.py</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco</span></code> only) <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/243">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/243</a> &#64;Kallinteris-Andreas</p></li>
+<li><p>Re-enable environment specific tests <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/247">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/247</a> &#64;Kallinteris-Andreas</p></li>
+<li><p>Fix MazeAnt-v5 environments having incorrect entry points <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/240">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/240</a> &#64;Kallinteris-Andreas</p></li>
+</ul>
+</section>
+<section id="minor-changes">
+<span id="minor-changes"></span><h4>Minor Changes:<a class="headerlink" href="#minor-changes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Update pre-commit <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/246">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/246</a> &#64;Kallinteris-Andreas</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">pipx</span></code> for CI <code class="docutils literal notranslate"><span class="pre">pre-commit</span></code> <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/241">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/241</a> &#64;Kallinteris-Andreas</p></li>
+</ul>
+</section>
+<section id="documentation-updates">
+<h4>Documentation Updates:<a class="headerlink" href="#documentation-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>update MaMuJoCo doc “quadruped|arm” by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/244">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/244</a></p></li>
+</ul>
+</section>
+</section>
+<section id="new-contributors">
+<h3>New Contributors<a class="headerlink" href="#new-contributors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>&#64;violasox made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/236</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.0...v1.3.1">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.3.0…v1.3.1</a></p>
+</section>
+</section>
+<section id="release-1-3-0">
+<h2>1.3.0: v1.3<a class="headerlink" href="#release-1-3-0" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2024-10-08 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.3.0">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.3.0/">PyPI</a></em></p>
+<section id="release-notes">
+<h3>Release Notes:<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h3>
+<p>1.3 Is a Major Release, adding new versions of the environments and supporting <code class="docutils literal notranslate"><span class="pre">gymnasium==1.0.0</span></code></p>
+</section>
+<section id="new-environments">
+<span id="new-environments"></span><h3>New Environments:<a class="headerlink" href="#new-environments" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">MaMuJoCo-v1</span></code> Environments &#64;Kallinteris-Andreas (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/196">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/196</a>)</p></li>
+<li><p>Added Fetch-v3 and HandReach-v2 environments that fix reproducibility issues &#64;amacati (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208/">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208/</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">AntMaze_*-v5</span></code> environments, featuring support for loading Third party robot models to Maze  &#64;Kallinteris-Andreas (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/217">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/217</a>)</p></li>
+</ul>
+<!-- ## What's Changed -->
+<section id="mamujoco-v1">
+<span id="mamujoco-v1"></span><h4>MaMuJoCo-V1<a class="headerlink" href="#mamujoco-v1" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Now based on <code class="docutils literal notranslate"><span class="pre">Gymnasium/MuJoCo-v5</span></code> instead of <code class="docutils literal notranslate"><span class="pre">Gymnasium/MuJoCo-v4</span></code> (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium/pull/572">https://github.com/Farama-Foundation/Gymnasium/pull/572</a>).</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">factorizatoion=None</span></code>, the <code class="docutils literal notranslate"><span class="pre">env.gent_action_partitions.dummy_node</span></code> now contains <code class="docutils literal notranslate"><span class="pre">action_id</span></code> (it used to be <code class="docutils literal notranslate"><span class="pre">None</span></code>).</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">map_local_observations_to_global_state</span></code> &amp; optimized runtime performance of <code class="docutils literal notranslate"><span class="pre">map_global_state_to_local_observations</span></code>.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">gym_env</span></code> argument, which can be used to load third-party <code class="docutils literal notranslate"><span class="pre">Gymansium.MujocoEnv</span></code> environments.</p></li>
+</ul>
+<section id="ant">
+<span id="ant"></span><h5>Ant<a class="headerlink" href="#ant" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>Now observes <code class="docutils literal notranslate"><span class="pre">local_categories</span></code> of <code class="docutils literal notranslate"><span class="pre">cfrc_ext</span></code> by default (same as <code class="docutils literal notranslate"><span class="pre">Gymnasium/MuJoCo-v5/Ant</span></code>).</p></li>
+<li><p>Renamed global node <code class="docutils literal notranslate"><span class="pre">torso</span></code> → <code class="docutils literal notranslate"><span class="pre">root</span></code>.</p></li>
+</ul>
+</section>
+<section id="humanoid-standup">
+<span id="humanoid-standup"></span><h5>Humanoid(-Standup)<a class="headerlink" href="#humanoid-standup" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>No longer observes <code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> of <code class="docutils literal notranslate"><span class="pre">root</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">cinert</span></code>, <code class="docutils literal notranslate"><span class="pre">cvel</span></code>, <code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code>, <code class="docutils literal notranslate"><span class="pre">cfrc_ext</span></code> of <code class="docutils literal notranslate"><span class="pre">worldbody</span></code> (same as <code class="docutils literal notranslate"><span class="pre">Gymnasium/MuJoCo-v5/Humanoid(-Standup)</span></code>).</p></li>
+</ul>
+</section>
+<section id="walker2d">
+<span id="walker2d"></span><h5>Walker2d<a class="headerlink" href="#walker2d" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>Fixed bug: global nodes are now <code class="docutils literal notranslate"><span class="pre">[root_x,</span> <span class="pre">root_z,</span> <span class="pre">root_y]</span></code> (used to be <code class="docutils literal notranslate"><span class="pre">[root_x,</span> <span class="pre">root_x,</span> <span class="pre">root_z]</span></code>).</p></li>
+</ul>
+</section>
+<section id="manysegmentant">
+<span id="manysegmentant"></span><h5>ManySegmentAnt<a class="headerlink" href="#manysegmentant" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frame_skip</span></code> default set to <code class="docutils literal notranslate"><span class="pre">5</span></code> (same as <code class="docutils literal notranslate"><span class="pre">Gymnasium/Ant</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">option.timestep</span></code> set to <code class="docutils literal notranslate"><span class="pre">0.01</span></code> (same as <code class="docutils literal notranslate"><span class="pre">Gymnasium/Ant</span></code>).</p></li>
+<li><p>Now uses the same reward function as <code class="docutils literal notranslate"><span class="pre">Gymnasium/Ant</span></code>.</p></li>
+<li><p>Now observes <code class="docutils literal notranslate"><span class="pre">cfrc_ext</span></code> by default, (same as Gymnasium/MuJoCo-v5).</p></li>
+</ul>
+</section>
+<section id="manysegmentswimmer">
+<span id="manysegmentswimmer"></span><h5>ManySegmentSwimmer<a class="headerlink" href="#manysegmentswimmer" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>Now uses the same <code class="docutils literal notranslate"><span class="pre">option.timestep</span></code> as <code class="docutils literal notranslate"><span class="pre">Gymansum/Swimmer</span></code> (0.01).</p></li>
+<li><p>Updated model to work with <code class="docutils literal notranslate"><span class="pre">mujoco&gt;=3.0.0</span></code>.</p></li>
+</ul>
+</section>
+<section id="breaking-changes">
+<span id="breaking-changes"></span><h5>Breaking changes:<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>Now supports and requires <code class="docutils literal notranslate"><span class="pre">gymnasium&gt;=1.0</span></code> &#64;Kallinteris-Andreas (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/211">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/211</a>)</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h5>Bug Fixes:<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h5>
+</section>
+<section id="dependency-updates">
+<span id="dependency-updates"></span><h5>Dependency Updates:<a class="headerlink" href="#dependency-updates" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>Added support for <code class="docutils literal notranslate"><span class="pre">python==3.12</span></code> &#64;Kallinteris-Andreas  (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/231">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/231</a>)</p></li>
+</ul>
+</section>
+<section id="minor-changes">
+<h5>Minor Changes:<a class="headerlink" href="#minor-changes" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>[adroit environments] Minor Cleanup: assignment of <code class="docutils literal notranslate"><span class="pre">goal_achieved</span></code> &#64;Kallinteris-Andreas (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/205">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/205</a>)</p></li>
+<li><p>Add asserts for <code class="docutils literal notranslate"><span class="pre">mj_id2name</span></code> calls in <code class="docutils literal notranslate"><span class="pre">mujoco_utils</span></code> &#64;DavidPL1 <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218</a></p></li>
+</ul>
+</section>
+<section id="documentation-updates">
+<h5>Documentation Updates:<a class="headerlink" href="#documentation-updates" title="Link to this heading">¶</a></h5>
+<ul class="simple">
+<li><p>minor typo fix <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221</a> &#64;timofriedl</p></li>
+<li><p>many Documentation updates and fixes by &#64;Kallinteris-Andreas</p></li>
+</ul>
+</section>
+</section>
+<section id="new-contributors">
+<h4>New Contributors<a class="headerlink" href="#new-contributors" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>&#64;amacati made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/208</a></p></li>
+<li><p>&#64;DavidPL1 made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/218</a></p></li>
+<li><p>&#64;timofriedl made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/221</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.4...v1.3.0">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.4…v1.3.0</a></p>
+</section>
+</section>
+</section>
+<section id="release-1-2-4">
+<h2>v1.2.4<a class="headerlink" href="#release-1-2-4" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2023-12-24 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.4">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.2.4/">PyPI</a></em></p>
+<section id="release-notes">
+<h3>Release Notes:<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h3>
+<p>A minor release bringing a bug fix and registering and pre-existing environment. This is the first release since &#64;Kallinteris-Andreas became the project manager.</p>
+</section>
+<section id="what-s-changed">
+<h3>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h3>
+<!--
+### Breaking changes:
+-->
+<section id="new-features">
+<span id="new-features"></span><h4>New Features:<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Register <code class="docutils literal notranslate"><span class="pre">PointMaze_Open_Diverse_GR</span></code> by &#64;dtch1997 in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/195">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/195</a></p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h4>Bug Fixes:<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>randomize maze environments temporary <code class="docutils literal notranslate"><span class="pre">xml</span></code> file name by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/185">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/185</a></p></li>
+</ul>
+</section>
+<section id="dependency-updates">
+<h4>Dependency Updates:<a class="headerlink" href="#dependency-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>limit <code class="docutils literal notranslate"><span class="pre">mujoco&lt;3.0</span></code> by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/187">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/187</a></p></li>
+</ul>
+</section>
+<section id="minor-changes">
+<h4>Minor Changes:<a class="headerlink" href="#minor-changes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Update to <code class="docutils literal notranslate"><span class="pre">pyright==1.1.339</span></code> by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191</a></p></li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> python version to 3.8 by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/191</a></p></li>
+</ul>
+</section>
+<section id="documentation-updates">
+<h4>Documentation Updates:<a class="headerlink" href="#documentation-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>update observation space docstring: obs[6:8] is actually block - gripper for <code class="docutils literal notranslate"><span class="pre">fetch</span></code> <code class="docutils literal notranslate"><span class="pre">pick_and_place</span></code> <code class="docutils literal notranslate"><span class="pre">push</span></code> <code class="docutils literal notranslate"><span class="pre">slide</span></code> environments by &#64;SethPate in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/197">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/197</a></p></li>
+<li><p>remove py3.7 from installation.md documentation by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/199">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/199</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.3...v1.2.4">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.3…v1.2.4</a></p>
+</section>
+</section>
+</section>
+<section id="release-1-2-3">
+<h2>v1.2.3<a class="headerlink" href="#release-1-2-3" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2023-09-18 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.3">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.2.3/">PyPI</a></em></p>
+<section id="gymnasium-robotics-v1-2-3-release-notes">
+<span id="gymnasium-robotics-v123-release-notes"></span><h3>Gymnasium-Robotics v1.2.3 Release Notes:<a class="headerlink" href="#gymnasium-robotics-v1-2-3-release-notes" title="Link to this heading">¶</a></h3>
+<section id="breaking-changes">
+<h4>Breaking changes:<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Drop support for Python 3.7 which has reached its end of life. (#159)</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">v4</span></code> version for the  <code class="docutils literal notranslate"><span class="pre">AntMaze</span></code> environments that fix the following issue #155. (#156)</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h4>Bug Fixes:<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Allow to compute rewards from batched observations in maze environments (<code class="docutils literal notranslate"><span class="pre">PointMaze</span></code>/<code class="docutils literal notranslate"><span class="pre">AntMaze</span></code>) (#153, #158)</p></li>
+<li><p>Bump <code class="docutils literal notranslate"><span class="pre">AntMaze</span></code> environments version to <code class="docutils literal notranslate"><span class="pre">v4</span></code> which fix issue #155. The following new files have been added to the source code: <code class="docutils literal notranslate"><span class="pre">ant_maze_v4.py</span></code> and <code class="docutils literal notranslate"><span class="pre">maze_v4.py</span></code>. (#156). The fixes involve:</p>
+<ul>
+<li><p>When the environment is initialized with <code class="docutils literal notranslate"><span class="pre">continuing_task=True</span></code>, the reward is now calculated before resetting the goal location. Previously the reward was always zero whether the ant reached the goal or not during the full episode.</p></li>
+<li><p>Fix the ant agent being reset into a terminal state. The <code class="docutils literal notranslate"><span class="pre">maze_size_scaling</span></code> factor was missing in the distance check in <code class="docutils literal notranslate"><span class="pre">MazeEnv.generate_reset_pos()</span></code>.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">success</span></code> item to <code class="docutils literal notranslate"><span class="pre">info</span></code> return. <code class="docutils literal notranslate"><span class="pre">info[&quot;success&quot;]</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">goal_cell</span></code> and <code class="docutils literal notranslate"><span class="pre">reset_cell</span></code> assertions when reset maze environments (#164, #179)</p></li>
+<li><p>Fix issue #166 in <code class="docutils literal notranslate"><span class="pre">FrankaKitchen</span></code> environment. <code class="docutils literal notranslate"><span class="pre">info[&quot;tasks_to_complete&quot;]</span></code> was not giving the correct values. (#169)</p></li>
+</ul>
+</section>
+<section id="new-features">
+<h4>New Features<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">reset_target</span></code> boolean argument for initializing maze environments. If <code class="docutils literal notranslate"><span class="pre">reset_target=True</span></code> and <code class="docutils literal notranslate"><span class="pre">continuing_task=True</span></code>, the goal will be automatically placed in a new location when the agent reaches it in the same episode. If <code class="docutils literal notranslate"><span class="pre">reset_target=False</span></code> and <code class="docutils literal notranslate"><span class="pre">continuing_task=True</span></code>, the goal location won’t be updated when reached by the agent and reward will be accumulated as long as the agent stays around the goal threshold.  (#167, #170)</p></li>
+<li><p>For maze environments, if the goal and reset cell locations are not given in the maze map structuree, they will be chosen automatically among empty cells. (#170)</p></li>
+</ul>
+</section>
+<section id="dependency-updates">
+<h4>Dependency Updates<a class="headerlink" href="#dependency-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Remove restrictions on numpy version, <code class="docutils literal notranslate"><span class="pre">numpy&gt;=1.21.0</span></code> (#154)</p></li>
+<li><p>Remove restrictions on mujoco version, <code class="docutils literal notranslate"><span class="pre">mujoco&gt;=2.3.3</span></code> (#171)</p></li>
+<li><p>Restrict cython version to <code class="docutils literal notranslate"><span class="pre">cython&lt;3</span></code> due to the following issue <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium/pull/616">https://github.com/Farama-Foundation/Gymnasium/pull/616</a>, (#162)</p></li>
+</ul>
+</section>
+<section id="documentation-updates">
+<h4>Documentation Updates<a class="headerlink" href="#documentation-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Replace main logo svg format with png (#160)</p></li>
+<li><p>Update sphinx to latest version (#157)</p></li>
+<li><p>Add release notes changelog (#174)</p></li>
+<li><p>Remove versioning for included environments in documentation and update gifs for maze environments (#172, #177)</p></li>
+<li><p>Fix table format for Shadow Dexterous Hand - Reach environment (#178)</p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.2...v1.2.3">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.2…v1.2.3</a></p>
+</section>
+</section>
+</section>
+<section id="release-1-2-2">
+<h2>v1.2.2<a class="headerlink" href="#release-1-2-2" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2023-05-17 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.2">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.2.2/">PyPI</a></em></p>
+<section id="release-notes">
+<h3>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h3>
+<p>This minor release updates MaMuJoCo to follow the latest PettingZoo version <code class="docutils literal notranslate"><span class="pre">1.23.0</span></code> and some minor bug fixes in the Github PyPI publish workflow.</p>
+<section id="new-features">
+<h4>New Features<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Update MaMujoco to PettingZoo <code class="docutils literal notranslate"><span class="pre">1.23.0</span></code> by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/150">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/150</a></p></li>
+</ul>
+</section>
+<section id="bug-fix">
+<span id="bug-fix"></span><h4>Bug Fix<a class="headerlink" href="#bug-fix" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Include Franka mesh files in the <code class="docutils literal notranslate"><span class="pre">setuptools.package-data</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> by &#64;rodrigodelazcano 9db9196a0d1a927fa61443d7c6b906a10804b1ec</p></li>
+</ul>
+</section>
+<section id="documentation-updates">
+<h4>Documentation Updates<a class="headerlink" href="#documentation-updates" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MaMuJoCo</span></code> documentation, remove install from source instructions by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/151">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/151</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.1...v1.2.2">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.1…v1.2.2</a></p>
+</section>
+</section>
+</section>
+<section id="release-1-2-1">
+<h2>v1.2.1<a class="headerlink" href="#release-1-2-1" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2023-05-16 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.1">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.2.1/">PyPI</a></em></p>
+<section id="gymnasium-robotics-1-2-1-release-notes">
+<span id="gymnasium-robotics-121-release-notes"></span><h3>Gymnasium-Robotics 1.2.1 Release Notes:<a class="headerlink" href="#gymnasium-robotics-1-2-1-release-notes" title="Link to this heading">¶</a></h3>
+<p>This minor release adds new Multi-agent environments from the <a class="reference external" href="https://github.com/schroederdewitt/multiagent_mujoco">MaMuJoCo</a> project. These environments have been updated to follow the <a class="reference external" href="https://pettingzoo.farama.org">PettingZoo</a> API and use the latest mujoco bindings. In addition, the updates made for the first release of <a class="reference external" href="https://robotics.farama.org/envs/franka_kitchen/"><code class="docutils literal notranslate"><span class="pre">FrankaKitchen-v1</span></code></a> environment have been reverted in order for the environment to resemble more its original version in <a class="reference external" href="https://github.com/google-research/relay-policy-learning">relay-policy-learning</a> and <a class="reference external" href="https://github.com/Farama-Foundation/D4RL">D4RL</a>. This will solve existing confusion with the action space (<a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/135">https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/135</a>) and facilitate the re-creation of datasets in <a class="reference external" href="https://github.com/Farama-Foundation/Minari">Minari</a>.</p>
+<p>We are also pining the mujoco version to <code class="docutils literal notranslate"><span class="pre">v2.3.3</span></code> until we address the following issue (<a class="reference external" href="https://github.com/deepmind/mujoco/issues/833">https://github.com/deepmind/mujoco/issues/833</a>).</p>
+<section id="breaking-changes">
+<h4>Breaking Changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Revert <code class="docutils literal notranslate"><span class="pre">FrankaKitchen-v1</span></code> environment to original. &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/145">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/145</a>. These changes involve:</p>
+<ul>
+<li><p><strong>robot model</strong>: use the <a class="reference external" href="https://github.com/vikashplus/franka_sim">Franka robot model</a> of the original environment  instead of the model provided in <a class="reference external" href="https://github.com/deepmind/mujoco_menagerie">mujoco_menagerie</a></p></li>
+<li><p><strong>action space</strong>: remove the Inverse Kinematic control option and maintain a single action space, the original joint velocity control.</p></li>
+<li><p><strong>goal tasks</strong>: some task have been removed which were not present in the original environment (top_right_burner and bottom_right_burner). Also the tasks name now match the original naming.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="new-features">
+<h4>New Features<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Add MaMuJoCo (Multi-agent mujoco) environments by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/53">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/53</a>. Documentation has been also included at <a class="reference external" href="https://robotics.farama.org/envs/MaMuJoCo/">https://robotics.farama.org/envs/MaMuJoCo/</a>. <strong>NOTE</strong>: we are currently in the process of validating this environments <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/141">https://github.com/Farama-Foundation/Gymnasium-Robotics/issues/141</a></p></li>
+<li><p>Initialize <code class="docutils literal notranslate"><span class="pre">PointMaze</span></code> and <code class="docutils literal notranslate"><span class="pre">AntMaze</span></code> environments with random goal and reset position by default . &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110</a>, <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/114">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/114</a></p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">success</span></code> key to infos return dictionary in all <code class="docutils literal notranslate"><span class="pre">Maze</span></code> environments. &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110</a></p></li>
+<li><p>Recover the <code class="docutils literal notranslate"><span class="pre">set_env_state(state_dict={})</span></code> method of the Adroit hand environments from <a class="reference external" href="https://github.com/vikashplus/mj_envs">https://github.com/vikashplus/mj_envs</a> . The initial state of the simulation can also be set by passing the dictionary argument <code class="docutils literal notranslate"><span class="pre">initial_state_dict</span></code> when calling <code class="docutils literal notranslate"><span class="pre">env.reset(options={'initial_state_dict':</span> <span class="pre">Dict)</span></code>. &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/119">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/119</a>, &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/115">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/115</a></p></li>
+<li><p>Resparsify adroit hand envs by &#64;jjshoots in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/111">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/111</a></p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h4>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Add missing underscore to fix rendering by &#64;frankroeder in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/102">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/102</a></p></li>
+<li><p>Correct <code class="docutils literal notranslate"><span class="pre">point_obs</span></code> slicing for <code class="docutils literal notranslate"><span class="pre">achieved_goal</span></code> in <code class="docutils literal notranslate"><span class="pre">PointMaze</span></code> environments by &#64;dohmjan in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/105">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/105</a></p></li>
+<li><p>Update the position of the goal every reset in <code class="docutils literal notranslate"><span class="pre">AntMaze</span></code> environment by &#64;nicehiro in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/106">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/106</a></p></li>
+<li><p>Correct <code class="docutils literal notranslate"><span class="pre">FetchReach</span></code> environment versioning from <code class="docutils literal notranslate"><span class="pre">v3</span></code> to <code class="docutils literal notranslate"><span class="pre">v2</span></code> by &#64;aalmuzairee in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/121">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/121</a></p></li>
+<li><p>Fix issue #128 . Use <code class="docutils literal notranslate"><span class="pre">jnt_doafdr</span></code> instead of <code class="docutils literal notranslate"><span class="pre">nt_qposadr</span></code> for the <code class="docutils literal notranslate"> <span class="pre">mujoco_utils.get_joint_qvel()</span></code> utility function. by &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/129">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/129</a></p></li>
+<li><p>Correct x, y scaling for Maze environments &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/110</a></p></li>
+<li><p>Fix door state space key by &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/130">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/130</a></p></li>
+<li><p>Make getter functions for qpos / qvel return copies by &#64;hueds in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/136">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/136</a></p></li>
+</ul>
+</section>
+<section id="minor-changes">
+<h4>Minor Changes<a class="headerlink" href="#minor-changes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Enable <code class="docutils literal notranslate"><span class="pre">pyright.reportOptionalMemberAccess</span></code> by &#64;Kallinteris-Andreas in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/93">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/93</a></p></li>
+<li><p>Add Farama Notifications by &#64;jjshoots in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/120">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/120</a></p></li>
+</ul>
+</section>
+<section id="documentation">
+<span id="documentation"></span><h4>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Fix observation space table in <code class="docutils literal notranslate"><span class="pre">FetchSlide</span></code> docs. &#64;rodrigodelazcano in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/109">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/109</a></p></li>
+<li><p>Update docs/README.md to link to a new CONTRIBUTING.md for docs by &#64;mgoulao in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/117">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/117</a></p></li>
+<li><p>Add docs versioning and release notes by &#64;mgoulao in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/124">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/124</a></p></li>
+<li><p>Fix missing edit button  by &#64;mgoulao in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/138">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/138</a></p></li>
+<li><p>Add missing docs requirement by &#64;mgoulao in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/125">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/125</a></p></li>
+<li><p>Add sparse reward variant for <code class="docutils literal notranslate"><span class="pre">AdroitHand</span></code> environments by &#64;jjshoots in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/123">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/123</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.0...v1.2.1">https://github.com/Farama-Foundation/Gymnasium-Robotics/compare/v1.2.0…v1.2.1</a></p>
+</section>
+</section>
+</section>
+<section id="release-1-2-0">
+<h2>Version 1.2.0<a class="headerlink" href="#release-1-2-0" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2023-01-09 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.2.0">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.2.0/">PyPI</a></em></p>
+<section id="finally-here-partying-face-robot">
+<span id="finally-here-partying_face-robot"></span><h3>Finally here! :partying_face: :robot:<a class="headerlink" href="#finally-here-partying-face-robot" title="Link to this heading">¶</a></h3>
+<p>Refactored versions of the <a class="reference external" href="https://github.com/Farama-Foundation/D4RL">D4RL</a> MuJoCo environments are now available in Gymnasium-Robotics (<code class="docutils literal notranslate"><span class="pre">PointMaze</span></code>, <code class="docutils literal notranslate"><span class="pre">AntMaze</span></code>, <code class="docutils literal notranslate"><span class="pre">AdroitHand</span></code>, and <code class="docutils literal notranslate"><span class="pre">FrankaKitchen</span></code>). The configuration of these environments is not identically to the originals, please read the new details in the documentation webpage at <a class="reference external" href="https://robotics.farama.org/">https://robotics.farama.org/</a></p>
+<p>Moving forward, we are recreating the offline datasets with <a class="reference external" href="https://minari.farama.org/">Minari</a> and evaluating the environments. If you have any questions or would like to contribute please don’t hesitate to reach out to us through the following discord channel. <a class="reference external" href="https://discord.com/channels/961771112864313344/1017088934238498837">https://discord.com/channels/961771112864313344/1017088934238498837</a></p>
+<section id="what-s-changed">
+<h4>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Add three different refactored environment types from MuJoCo <a class="reference external" href="https://github.com/Farama-Foundation/D4RL">D4RL</a> and update to the Gymnasium API standards version <code class="docutils literal notranslate"><span class="pre">0.27.0</span></code>. <a class="reference external" href="https://robotics.farama.org/envs/maze/point_maze/">Point Maze</a>, <a class="reference external" href="https://robotics.farama.org/envs/maze/ant_maze/">Ant Maze</a>, <a class="reference external" href="https://robotics.farama.org/envs/adroit_hand/">Adroit Hand</a>, and <a class="reference external" href="https://robotics.farama.org/envs/franka_kitchen/">FrankaKitchen</a> &#64;rodrigodelazcano</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">sparse</span></code> reward option to the Adroit Hand environments &#64;jjshoots in #69</p></li>
+<li><p>Standardize file tree structure to facilitate automatic documentation generation. The environment file structure should look as follows: <code class="docutils literal notranslate"><span class="pre">gymnasium_robotics.envs.env_type.env_name:EnvClass</span></code>. &#64;rodrigodelazcano in #83</p></li>
+<li><p>Update to new Gymnasium <code class="docutils literal notranslate"><span class="pre">MujocoRenderer</span></code> class <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium/pull/112">https://github.com/Farama-Foundation/Gymnasium/pull/112</a> for rendering &#64;rodrigodelazcano</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">pydocstyle</span></code> to pre-commit &#64;rodrigodelazcano</p></li>
+</ul>
+</section>
+<section id="other-contributions">
+<span id="other-contributions"></span><h4>Other contributions<a class="headerlink" href="#other-contributions" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Miscellaneous documentation webpage fixes &#64;mgoulao, &#64;SiddarGu, &#64;jjshoots</p></li>
+<li><p>Pin numpy to <code class="docutils literal notranslate"><span class="pre">numpy&lt;1.24.0</span></code> due to <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium/pull/221">#221</a> &#64;rodrigodelazcano</p></li>
+<li><p>Move dependency installs and setuptools to <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>. Remove <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">test_requirements.txt</span></code> &#64;jjshoots</p></li>
+<li><p>Add google analytics to webpage &#64;mgoulao</p></li>
+<li><p>Switch flake8 from gitlab to github &#64;RedTachyon in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52</a></p></li>
+<li><p>Code/Documentation typo fixes &#64;araffin , &#64;Kallinteris-Andreas</p></li>
+</ul>
+</section>
+<section id="new-contributors">
+<h4>New Contributors<a class="headerlink" href="#new-contributors" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>&#64;mgoulao made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/35">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/35</a></p></li>
+<li><p>&#64;araffin made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/39">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/39</a></p></li>
+<li><p>&#64;RedTachyon made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/52</a></p></li>
+<li><p>&#64;Kallinteris-Andreas made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/54">https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/54</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="release-1-0-1">
+<h2>v1.0.1: Deprecate package name (`gym_robotics`-&gt;`gymnasium_robotics`)<a class="headerlink" href="#release-1-0-1" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2022-10-03 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.0.1">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.0.1/">PyPI</a></em></p>
+<section id="what-s-changed">
+<h3>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h3>
+<p>The PyPi package name for this repository will be changed in future releases and integration with <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium">Gymnasium</a>. The new name will be <code class="docutils literal notranslate"><span class="pre">gymnasium_robotics</span></code> and installation will be done with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gymnasium_robotics</span></code> instead of <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gym_robotics</span></code>.</p>
+<p>The code for <code class="docutils literal notranslate"><span class="pre">gym_robotics</span></code> will be kept in the repository branch <code class="docutils literal notranslate"><span class="pre">gym-robotics-legacy</span></code></p>
+</section>
+<section id="bug-fix">
+<h3>Bug Fix<a class="headerlink" href="#bug-fix" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Remove the warning of duplicated registration of the environment MujocoHandBlockEnv &#64;leonasting</p></li>
+</ul>
+</section>
+</section>
+<section id="release-1-0-0">
+<h2>v1.0.0: Update to Gym v0.26 and new mujoco bindings<a class="headerlink" href="#release-1-0-0" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2022-09-15 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v1.0.0">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/1.0.0/">PyPI</a></em></p>
+<p>This new release comes with the following changes:</p>
+<ul class="simple">
+<li><p>Compatibility with gym v0.26. Previous gym versions won’t be compatible with this release. &#64;rodrigodelazcano</p></li>
+<li><p>Added new environment versions that depend on the new <a class="reference external" href="https://mujoco.readthedocs.io/en/latest/python.html">mujoco</a> python bindings. &#64;rodrigodelazcano</p></li>
+<li><p>Old environment versions that depend on <code class="docutils literal notranslate"><span class="pre">mujoco_py</span></code> are still kept but will be unmaintained moving forward. &#64;rodrigodelazcano</p></li>
+<li><p>New utility methods for <code class="docutils literal notranslate"><span class="pre">GoalEnv</span></code> class as suggested in #16 . <code class="docutils literal notranslate"><span class="pre">compute_terminated</span></code> and <code class="docutils literal notranslate"><span class="pre">compute_truncated</span></code> &#64;rodrigodelazcano</p></li>
+</ul>
+<p>The new versions of the environments that depend on <code class="docutils literal notranslate"><span class="pre">mujoco</span></code> bindings were validated with respect to the old versions of <code class="docutils literal notranslate"><span class="pre">mujoco_py</span></code>. The benchmark was performed using TQC + HER (sb3 implementation) with the same hyperparameters for both environment versions. The results can be seen here: <a class="reference external" href="https://wandb.ai/rodrigodelazcano/gym_robotics/reports/Benchmark-Gym-Robotics-SB3--VmlldzoyMjc3Mzkw">https://wandb.ai/rodrigodelazcano/gym_robotics/reports/Benchmark-Gym-Robotics-SB3–VmlldzoyMjc3Mzkw</a></p>
+</section>
+<section id="release-0-1-0">
+<h2>v0.1.0: Gym update<a class="headerlink" href="#release-0-1-0" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2022-02-25 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v0.1.0">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/0.1.0/">PyPI</a></em></p>
+<section id="what-s-changed">
+<h3>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Change workflow name by &#64;vwxyzjn in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/4">https://github.com/Farama-Foundation/gym-robotics/pull/4</a></p></li>
+<li><p>Adopt <code class="docutils literal notranslate"><span class="pre">gym&gt;=0.22</span></code> reset signature by &#64;vwxyzjn in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/8">https://github.com/Farama-Foundation/gym-robotics/pull/8</a></p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">gym&gt;=0.22</span></code> as the core dependency by &#64;vwxyzjn in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/9">https://github.com/Farama-Foundation/gym-robotics/pull/9</a></p></li>
+</ul>
+</section>
+<section id="installation-demo">
+<span id="installation-demo"></span><h3>Installation Demo<a class="headerlink" href="#installation-demo" title="Link to this heading">¶</a></h3>
+<pre class="code python literal-block"><code><span class="n">pip</span> <span class="n">install</span> <span class="n">gym</span><span class="o">-</span><span class="n">robotics</span><span class="w">
+</span><span class="n">pip</span> <span class="n">install</span> <span class="n">mujoco_py</span><span class="w">
+</span><span class="n">wget</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">mujoco</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="n">download</span><span class="o">/</span><span class="n">mujoco210</span><span class="o">-</span><span class="n">linux</span><span class="o">-</span><span class="n">x86_64</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span><span class="w">
+</span><span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="o">~/.</span><span class="n">mujoco</span><span class="w">
+</span><span class="n">tar</span> <span class="o">-</span><span class="n">xzf</span> <span class="n">mujoco210</span><span class="o">-</span><span class="n">linux</span><span class="o">-</span><span class="n">x86_64</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span> <span class="o">-</span><span class="n">C</span> <span class="o">~/.</span><span class="n">mujoco</span><span class="w">
+</span><span class="n">export</span> <span class="n">LD_LIBRARY_PATH</span><span class="o">=</span><span class="err">$</span><span class="n">LD_LIBRARY_PATH</span><span class="p">:</span><span class="o">~/.</span><span class="n">mujoco</span><span class="o">/</span><span class="n">mujoco210</span><span class="o">/</span><span class="nb">bin</span><span class="w">
+</span><span class="n">export</span> <span class="n">LD_LIBRARY_PATH</span><span class="o">=</span><span class="err">$</span><span class="n">LD_LIBRARY_PATH</span><span class="p">:</span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">nvidia</span></code></pre>
+<p><a class="reference external" href="https://asciinema.org/a/471679"><img alt="asciicast" src="https://asciinema.org/a/471679.svg" /></a></p>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/compare/v0.0.2...v0.1.0">https://github.com/Farama-Foundation/gym-robotics/compare/v0.0.2…v0.1.0</a></p>
+</section>
+</section>
+<section id="release-0-0-2">
+<h2>v0.0.2<a class="headerlink" href="#release-0-0-2" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2022-01-07 - <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/releases/tag/v0.0.2">GitHub</a> - <a class="reference external" href="https://pypi.org/project/gymnasium-robotics/0.0.2/">PyPI</a></em></p>
+<section id="what-s-changed">
+<h3>What’s Changed<a class="headerlink" href="#what-s-changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Migrate robotics environments from OpenAI Gym by &#64;seungjaeryanlee in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/1">https://github.com/Farama-Foundation/gym-robotics/pull/1</a></p></li>
+<li><p>Use Gym plugin system by &#64;JesseFarebro in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/2">https://github.com/Farama-Foundation/gym-robotics/pull/2</a></p></li>
+<li><p>Setup github actions to publish on PyPi by &#64;vwxyzjn in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/3">https://github.com/Farama-Foundation/gym-robotics/pull/3</a></p></li>
+</ul>
+</section>
+<section id="new-contributors">
+<h3>New Contributors<a class="headerlink" href="#new-contributors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>&#64;seungjaeryanlee made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/1">https://github.com/Farama-Foundation/gym-robotics/pull/1</a></p></li>
+<li><p>&#64;JesseFarebro made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/2">https://github.com/Farama-Foundation/gym-robotics/pull/2</a></p></li>
+<li><p>&#64;vwxyzjn made their first contribution in <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/pull/3">https://github.com/Farama-Foundation/gym-robotics/pull/3</a></p></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/Farama-Foundation/gym-robotics/commits/v0.0.2">https://github.com/Farama-Foundation/gym-robotics/commits/v0.0.2</a></p>
+</section>
+</section>
+</section>
+
+          </article>
+        </div>
+        <footer>
+          
+          <div class="related-pages">
+            
+            <a class="prev-page" href="../envs/MaMuJoCo/ma_single/">
+              <svg class="furo-related-icon">
+                <use href="#svg-arrow-right"></use>
+              </svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Single Action Environments</div>
+                
+              </div>
+            </a>
+          </div>
+          <div class="bottom-of-page">
+            <div class="left-details">
+              <div class="copyright">
+                Copyright &#169; 2026 Farama Foundation
+              </div>
+              <script defer src="../_static/farama/copyright-year.js"></script>
+              <!--
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            -->
+            </div>
+            <div class="right-details">
+              <div class="icons">
+                <a class="muted-link" href="https://github.com/Farama-Foundation/Gymnasium-Robotics/"
+                  aria-label="On GitHub">
+                  <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z">
+                    </path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+        </footer>
+      </div>
+      <aside id="page-contents" aria-label="On this page" class="toc-drawer">
+        
+        
+        <div class="toc-sticky toc-scroll">
+          <button class="drawer-close" aria-label="Close table of contents">&times;</button>
+          <div class="toc-title-container">
+            <span class="toc-title">
+              On this page
+            </span>
+          </div>
+          <div class="toc-tree-container">
+            <div class="toc-tree">
+              <ul>
+<li><a class="reference internal" href="#">Release Notes</a><ul>
+<li><a class="reference internal" href="#release-1-4-3-pypi">1.4.3-pypi: PyPI Release (tmp)</a></li>
+<li><a class="reference internal" href="#release-1-4-3">1.4.3</a></li>
+<li><a class="reference internal" href="#release-1-4-2">1.4.2</a><ul>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a></li>
+<li><a class="reference internal" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-4-1">1.4.1</a></li>
+<li><a class="reference internal" href="#release-1-4-0">1.4.0: 1.4</a><ul>
+<li><a class="reference internal" href="#release-notes">Release Notes</a><ul>
+<li><a class="reference internal" href="#highlights">Highlights</a></li>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a></li>
+<li><a class="reference internal" href="#for-users-of-legacy-mujoco-py-environments">For Users of Legacy <code class="docutils literal notranslate"><span class="pre">mujoco-py</span></code> Environments:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-3-2">1.3.2</a><ul>
+<li><a class="reference internal" href="#release-notes">Release Notes:</a></li>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a><ul>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes:</a></li>
+<li><a class="reference internal" href="#documentation-updates">Documentation Updates:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-3-1">1.3.1</a><ul>
+<li><a class="reference internal" href="#release-notes">Release Notes:</a><ul>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes:</a></li>
+<li><a class="reference internal" href="#minor-changes">Minor Changes:</a></li>
+<li><a class="reference internal" href="#documentation-updates">Documentation Updates:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-3-0">1.3.0: v1.3</a><ul>
+<li><a class="reference internal" href="#release-notes">Release Notes:</a></li>
+<li><a class="reference internal" href="#new-environments">New Environments:</a><ul>
+<li><a class="reference internal" href="#mamujoco-v1">MaMuJoCo-V1</a><ul>
+<li><a class="reference internal" href="#ant">Ant</a></li>
+<li><a class="reference internal" href="#humanoid-standup">Humanoid(-Standup)</a></li>
+<li><a class="reference internal" href="#walker2d">Walker2d</a></li>
+<li><a class="reference internal" href="#manysegmentant">ManySegmentAnt</a></li>
+<li><a class="reference internal" href="#manysegmentswimmer">ManySegmentSwimmer</a></li>
+<li><a class="reference internal" href="#breaking-changes">Breaking changes:</a></li>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes:</a></li>
+<li><a class="reference internal" href="#dependency-updates">Dependency Updates:</a></li>
+<li><a class="reference internal" href="#minor-changes">Minor Changes:</a></li>
+<li><a class="reference internal" href="#documentation-updates">Documentation Updates:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-2-4">v1.2.4</a><ul>
+<li><a class="reference internal" href="#release-notes">Release Notes:</a></li>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a><ul>
+<li><a class="reference internal" href="#new-features">New Features:</a></li>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes:</a></li>
+<li><a class="reference internal" href="#dependency-updates">Dependency Updates:</a></li>
+<li><a class="reference internal" href="#minor-changes">Minor Changes:</a></li>
+<li><a class="reference internal" href="#documentation-updates">Documentation Updates:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-2-3">v1.2.3</a><ul>
+<li><a class="reference internal" href="#gymnasium-robotics-v1-2-3-release-notes">Gymnasium-Robotics v1.2.3 Release Notes:</a><ul>
+<li><a class="reference internal" href="#breaking-changes">Breaking changes:</a></li>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes:</a></li>
+<li><a class="reference internal" href="#new-features">New Features</a></li>
+<li><a class="reference internal" href="#dependency-updates">Dependency Updates</a></li>
+<li><a class="reference internal" href="#documentation-updates">Documentation Updates</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-2-2">v1.2.2</a><ul>
+<li><a class="reference internal" href="#release-notes">Release Notes</a><ul>
+<li><a class="reference internal" href="#new-features">New Features</a></li>
+<li><a class="reference internal" href="#bug-fix">Bug Fix</a></li>
+<li><a class="reference internal" href="#documentation-updates">Documentation Updates</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-2-1">v1.2.1</a><ul>
+<li><a class="reference internal" href="#gymnasium-robotics-1-2-1-release-notes">Gymnasium-Robotics 1.2.1 Release Notes:</a><ul>
+<li><a class="reference internal" href="#breaking-changes">Breaking Changes</a></li>
+<li><a class="reference internal" href="#new-features">New Features</a></li>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes</a></li>
+<li><a class="reference internal" href="#minor-changes">Minor Changes</a></li>
+<li><a class="reference internal" href="#documentation">Documentation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-2-0">Version 1.2.0</a><ul>
+<li><a class="reference internal" href="#finally-here-partying-face-robot">Finally here! :partying_face: :robot:</a><ul>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a></li>
+<li><a class="reference internal" href="#other-contributions">Other contributions</a></li>
+<li><a class="reference internal" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-0-1">v1.0.1: Deprecate package name (`gym_robotics`-&gt;`gymnasium_robotics`)</a><ul>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a></li>
+<li><a class="reference internal" href="#bug-fix">Bug Fix</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-1-0-0">v1.0.0: Update to Gym v0.26 and new mujoco bindings</a></li>
+<li><a class="reference internal" href="#release-0-1-0">v0.1.0: Gym update</a><ul>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a></li>
+<li><a class="reference internal" href="#installation-demo">Installation Demo</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-0-0-2">v0.0.2</a><ul>
+<li><a class="reference internal" href="#what-s-changed">What’s Changed</a></li>
+<li><a class="reference internal" href="#new-contributors">New Contributors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+            </div>
+          </div>
+        </div>
+        
+        
+      </aside>
+    </div>
+  </div>
+</div>
+      <script src="../_static/documentation_options.js?v=a8630112"></script>
+      
+    
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      
+    
+      
+      <template id="search-highlighter"><script src="../_static/sphinx_highlight.js?v=6ffebe34"></script></template>
+      <script>
+        (() => {
+          const script = document.getElementById("search-highlighter").content.querySelector("script");
+          const disable = () => { window.SPHINX_HIGHLIGHT_ENABLED = false; };
+          try {
+            localStorage.getItem("sphinx_highlight_terms");
+          } catch {
+            disable();
+            return;
+          }
+          script.onerror = disable;
+          script.async = false;
+          document.head.append(script);
+        })();
+      </script>
+      
+    
+      <script src="../_static/scripts/celshast.js?v=1225288b"></script>
+      
+    
+    <script defer src="https://farama.org/assets/docs/shared.js"></script>
+
+    
+    <script>
+      const versioningConfig = {
+        githubUser: "Farama-Foundation",
+        githubRepo: "Gymnasium-Robotics",
+      };
+      fetch("/main/_static/versioning/versioning_menu.html")
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(html => {
+          const template = document.createElement("template");
+          template.innerHTML = html;
+          if (!template.content.querySelector(".versions_menu")) return;
+          // Scripts in template content are inert. Activate the shared menu scripts.
+          for (const script of template.content.querySelectorAll("script")) {
+            const active = document.createElement("script");
+            active.textContent = script.textContent;
+            script.replaceWith(active);
+          }
+          const toolbar = document.querySelector(".content-icon-container");
+          (toolbar || document.body).prepend(template.content);
+        })
+        .catch(error => console.warn("Unable to load versioning menu", error));
+    </script>
+
+    </body>
+</html>
